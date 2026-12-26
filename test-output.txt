@@ -1,0 +1,33 @@
+PASS T01 lower bound inclusive
+PASS T02 61 s old excluded
+PASS T03 same read counts at 120 s
+PASS T04 read at export instant excluded
+PASS T05 repeat of one document counts once
+PASS T06 internal document ignored
+PASS T07 unclassified document ignored
+PASS T08 denied read ignored
+PASS T09 preview ignored
+PASS T10 other actor
+PASS T11 other device
+PASS T12 other session
+PASS T13 actor case matters
+PASS T14 denied export ignored
+PASS T15 identical duplicate rows
+PASS T16 rows out of order
+PASS T17 reads reused by two exports
+PASS T18 ticket start inclusive
+PASS T19 ticket end exclusive
+PASS T20 revoked ticket
+PASS T21 ticket wrong actor
+PASS T22 ticket wrong device
+PASS T23 ticket wrong session
+PASS T24 two tickets give one row
+24/24 passed
+mutant upper bound inclusive -> caught by ['T04']
+mutant lower bound exclusive -> caught by ['T01', 'T15', 'T16', 'T17', 'T18', 'T19', 'T20', 'T21', 'T22', 'T23', 'T24']
+mutant count rows not documents -> caught by ['T05']
+mutant no session match -> caught by ['T12']
+mutant no device match -> caught by ['T11']
+mutant ticket end inclusive -> caught by ['T19']
+mutant ignore ticket state -> caught by ['T20']
+mutant ignore ticket session -> caught by ['T23']
